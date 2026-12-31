@@ -1,6 +1,9 @@
 # Created by https://www.toptal.com/developers/gitignore/api/python,django,venv,dotenv,pycharm
 # Edit at https://www.toptal.com/developers/gitignore?templates=python,django,venv,dotenv,pycharm
 
+### Временные файлы проекта (scratch) ###
+.tmp/
+
 ### Django ###
 *.log
 *.pot
@@ -397,3 +400,7 @@ pip-selfcheck.json
 staticfiles/
 
 *.pdf
+
+# Генерируемые файлы
+orders_import_template.xlsx
+order_template.json

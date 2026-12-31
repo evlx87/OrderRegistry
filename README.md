@@ -1,6 +1,6 @@
 # Реестр приказов и распоряжений (Order Registry)
 
-Веб-приложение на базе Django 5.1+ для автоматизации учета, хранения и поиска организационно-распорядительных документов (приказов и распоряжений).
+Веб-приложение на базе Django 5.2+ для автоматизации учета, хранения и поиска организационно-распорядительных документов (приказов и распоряжений).
 
 Приложение предоставляет интерфейс для работы с реестром документов, поддерживает загрузку скан-копий (PDF), массовый импорт исторических данных из Excel и гибкую систему фильтрации.
 
@@ -19,7 +19,7 @@
 
 ## 🛠 Технологический стек
 * Python 3.11+
-* Django 5.1.4
+* Django 5.2.8
 * PostgreSQL (рекомендуется для продакшена) / SQLite (dev)
 * Pandas & OpenPyXL (обработка Excel)
 * Bootstrap 5 (Frontend)
@@ -55,7 +55,7 @@ cp env.sample .env
 ```
 Откройте `.env` и заполните:
 ```Python
-envSECRET_KEY="очень-длинный-случайный-ключ-генерируйте-новый!"
+SECRET_KEY="очень-длинный-случайный-ключ-генерируйте-новый!"
 DEBUG=True
 
 # Разрешённые хосты (через запятую без пробелов)
@@ -167,6 +167,36 @@ python manage.py create_json <папка_со_сканами>
 ```Bash
 python manage.py make_json
 ```
+
+## ✅ Тесты и качество кода
+
+Код проекта покрыт тестами на 100% и соответствует стандарту PEP8 (проверяется [flake8](https://flake8.pycqa.org/)).
+
+### Установка инструментов разработки
+```Bash
+pip install -r requirements-dev.txt
+```
+
+### Запуск тестов
+Тесты запускаются на SQLite и не требуют внешнего сервера БД:
+```Bash
+python manage.py test --settings=config.test_settings
+```
+
+### Покрытие тестами
+```Bash
+coverage run manage.py test --settings=config.test_settings
+coverage report
+```
+Ожидаемый результат — 100% покрытие строк и ветвлений всего кода проекта
+(миграции и тесты из отчета исключены).
+
+### Проверка стиля кода (PEP8)
+```Bash
+flake8 .
+```
+Конфигурация — в файле `setup.cfg` (максимальная длина строки 79 символов).
+
 ## 📝 Логирование
 Система ведет подробные логи в директории `logs/` (создается автоматически).
 
@@ -212,8 +242,8 @@ pip install gunicorn
 #### Запуск (тест)
 Выполните тестовый запуск, чтобы убедиться, что приложение работает:
 ```Bash
-# Обратите внимание: orders_registry - это имя вашего основного проекта Django
-gunicorn orders_registry.wsgi:application --bind 0.0.0.0:8000
+# Обратите внимание: config - это имя вашего основного проекта Django
+gunicorn config.wsgi:application --bind 0.0.0.0:8000
 ```
 #### Настройка systemd (рекомендуется): Для автоматического запуска и управления Gunicorn создайте файл сервиса orders.service (например, в /etc/systemd/system/):
 ```Ini, TOML
@@ -225,7 +255,7 @@ After=network.target
 User=www-data # Пользователь, под которым будет работать Gunicorn
 WorkingDirectory=/path/to/project/OrderRegistry
 Environment="PATH=/path/to/project/OrderRegistry/venv/bin"
-ExecStart=/path/to/project/OrderRegistry/venv/bin/gunicorn orders_registry.wsgi:application \
+ExecStart=/path/to/project/OrderRegistry/venv/bin/gunicorn config.wsgi:application \
   --workers 3 \
   --bind unix:/run/gunicorn/orders.sock
 
@@ -278,7 +308,7 @@ sudo systemctl restart nginx
 
 | Директория/Файл      |Описание|
 |----------------------|--------|
-| `orders_registry/ `    |Главный проект Django. Содержит `settings.py`, `urls.py` и настройки ASGI/WSGI|
+| `config/ `           |Главный проект Django. Содержит `settings.py`, `urls.py` и настройки ASGI/WSGI|
 | `orders/ `             |Основное приложение (`app`). Содержит модели, представления, формы и шаблоны для работы с приказами и распоряжениями|
 | `management/commands/` |Кастомные команды Django, такие как `load_orders` и `make_excel_template`|
 | `media/`               |Медиа-файлы. Здесь хранятся все загруженные скан-копии приказов (`media/orders_scan/`)|

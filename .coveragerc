@@ -1,0 +1,19 @@
+# Конфигурация coverage для проекта OrderRegistry.
+[run]
+branch = True
+source =
+    config
+    orders
+    users
+    manage
+omit =
+    */migrations/*
+    */tests.py
+    config/test_settings.py
+    .venv/*
+
+[report]
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:
+show_missing = True

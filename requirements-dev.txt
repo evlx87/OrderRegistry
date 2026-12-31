@@ -1,0 +1,5 @@
+# Инструменты разработки и контроля качества.
+# Устанавливаются отдельно от production-зависимостей:
+#     pip install -r requirements-dev.txt
+flake8==7.5.0
+coverage==7.18.1
